@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #0b0c0f;
+  --color-surface: #12141a;
+  --color-surface-raised: #181b23;
+  --color-surface-hover: #1e222c;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-strong: rgba(255, 255, 255, 0.14);
+  --color-ink: #f3f1ed;
+  --color-ink-muted: #9da1ab;
+  --color-ink-dim: #6f7480;
+  --color-brass: #d99b43;
+  --color-brass-hover: #e5ad5b;
+  --color-brass-soft: rgba(217, 155, 67, 0.14);
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #0b0c0f;
+  --bg-surface: #12141a;
+  --bg-raised: #181b23;
+  --accent: #d99b43;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: var(--bg-canvas);
+    color: #f3f1ed;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: 0.005em;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: #d99b43;
+  }
+
+  ::selection {
+    background-color: rgba(217, 155, 67, 0.28);
+    color: #f3f1ed;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Precision studio scrollbar */
+.studio-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.11);
+  border-radius: 999px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Precision horizontal audio fader */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].studio-slider:focus-visible {
+  outline: 2px solid #d99b43;
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+input[type="range"].studio-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -4px;
+  border-radius: 999px;
+  background: #f3f1ed;
+  border: 2px solid #0b0c0f;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+}
+
+input[type="range"].studio-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.18);
+  background: #d99b43;
+}
+
+input[type="range"].studio-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #f3f1ed;
+  border: 2px solid #0b0c0f;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease;
+}
+
+/* Vertical 10-band EQ fader */
+input[type="range"].eq-fader {
+  -webkit-appearance: none;
+  appearance: none;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  width: 24px;
+  height: 132px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].eq-fader::-webkit-slider-runnable-track {
+  width: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+input[type="range"].eq-fader::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 8px;
+  margin-left: -6px;
+  border-radius: 2px;
+  background: #d99b43;
+  border: 1px solid #0b0c0f;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+input[type="range"].eq-fader:hover::-webkit-slider-thumb {
+  background: #f3f1ed;
+  transform: scaleX(1.1);
+}
+
+input[type="range"].eq-fader::-moz-range-track {
+  width: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+input[type="range"].eq-fader::-moz-range-thumb {
+  width: 16px;
+  height: 8px;
+  border-radius: 2px;
+  background: #d99b43;
+  border: 1px solid #0b0c0f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "MitchMusic Studio",
+  "description": "Professional music streaming, 10-band studio EQ, rehearsal looper, and live catalog sync for mitchmusic.com.ng.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
